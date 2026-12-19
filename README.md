@@ -23,7 +23,17 @@ Many AI coding sandboxes lack Blender, `trimesh`, or `pygltflib`. `glb-gim` seri
 
     pip install numpy pillow
     python3 examples/build_rigged_character_example.py
-    python3 scripts/verify_glb.py path/to/model.glb
+    python3 scripts/verify_glb.py rigged_character.glb
+
+## Example
+
+`examples/build_rigged_character_example.py` builds a neutral, stylized
+robot character from scratch — procedural geometry, a 31-joint skeleton,
+embedded textures, and five animation clips (`Idle`, `Walk`, `Run`,
+`Wave`, `Jump`) — and writes `rigged_character.glb` plus
+`rigged_character_glb.zip` to the current directory. It is intentionally
+generic: change the proportions, materials, and parts to adapt it to any
+humanoid design.
 
 ## Using as an AI Agent Skill
 
