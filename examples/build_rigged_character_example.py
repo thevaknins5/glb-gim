@@ -870,7 +870,7 @@ def main():
 
     gltf = {
         "asset": {"version": "2.0",
-                  "generator": "moti-tiger v3 procedural builder (NumPy+Pillow)"},
+                  "generator": "glb-gim procedural builder (NumPy+Pillow)"},
         "scene": 0,
         "scenes": [{"name": "MotiTiger", "nodes": [0, len(nodes) - 1]}],
         "nodes": nodes,
@@ -894,12 +894,12 @@ def main():
     glb = struct.pack("<III", 0x46546C67, 2, total)
     glb += struct.pack("<II", len(json_bytes), 0x4E4F534A) + json_bytes
     glb += struct.pack("<II", len(bin_bytes), 0x004E4942) + bin_bytes
-    path = os.path.join(OUT, "moti-tiger-v3.glb")
+    path = os.path.join(OUT, "tiger-character.glb")
     with open(path, "wb") as f:
         f.write(glb)
-    zpath = os.path.join(OUT, "moti-tiger-v3.zip")
+    zpath = os.path.join(OUT, "tiger-character.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
-        z.write(path, "moti-tiger-v3.glb")
+        z.write(path, "tiger-character.glb")
     with zipfile.ZipFile(zpath) as z:
         bad = z.testzip()
     assert bad is None, f"zip testzip failed: {bad}"
