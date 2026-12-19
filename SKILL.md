@@ -1,12 +1,10 @@
 ---
 name: glb-gim
-description: Generate procedural 3D game assets and rigged animated characters as downloadable .glb (glTF 2.0 binary) files using pure Python, NumPy, and Pillow/PIL, packaged inside a .zip file. Use whenever the user asks to create, generate, build, or export a 3D model, character, prop, vehicle, building, or object in .glb or glTF format for game engines (such as VibePlay3D, Unreal Engine, Unity, or Three.js), or mentions glb_gim or glb-gim.
+description: Generate procedural 3D game assets and rigged animated characters as downloadable .glb (glTF 2.0 binary) files using pure Python, NumPy, and Pillow/PIL, packaged inside a .zip file. Use whenever the user asks to create, generate, build, or export a 3D model, character, prop, vehicle, building, or object in .glb or glTF format for game engines (such as Unreal Engine, Unity, or Three.js), or mentions glb_gim or glb-gim.
 ---
 # GLB Gim - Generate 3D GLB Asset
 
 Create and export procedural, game-ready 3D assets and rigged animated characters in `.glb` (glTF 2.0 binary) format using pure Python, NumPy, and Pillow/PIL inside the sandbox, packaged as a downloadable `.zip` archive.
-
-Created by Israel Vaknin (@thevaknins5), founder of Devforev (Shani, VibePlay3D, CashQAI QA).
 
 ## When to Use
 
@@ -54,4 +52,4 @@ Created by Israel Vaknin (@thevaknins5), founder of Devforev (Shani, VibePlay3D,
 - **Missing Libraries**: `trimesh` and `pygltflib` are not available. Always serialize glTF 2.0 chunks directly via `struct`.
 - **Direct `.glb` Export**: Always wrap the `.glb` inside a `.zip` file so the download file tag attaches reliably.
 - **Image Generation Trap**: Never generate a 2D concept image instead of building the actual `.glb` binary file.
-- **Inside-Out Ellipsoids in Three.js/VibePlay3D**: Software renderers can hide inverted winding; always mathematically assert outward normals against geometric face cross products before export.
+- **Inside-Out Ellipsoids in Three.js**: Software renderers can hide inverted winding; always mathematically assert outward normals against geometric face cross products before export.

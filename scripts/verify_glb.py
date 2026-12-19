@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Verify a .glb file: header, chunks, joints, textures, animations, accessor min/max.
-Created by Israel Vaknin (@thevaknins5), Devforev. MIT License.
+MIT License.
 Usage: python3 scripts/verify_glb.py path/to/model.glb
 """
 import json, struct, sys

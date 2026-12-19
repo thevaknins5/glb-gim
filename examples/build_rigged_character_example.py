@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Example: rigged tiger character built with glb-gim.
-Created by Israel Vaknin (@thevaknins5), Devforev. MIT License.
+MIT License.
 """
 #!/usr/bin/env python3
-"""Build moti-tiger-v3.glb: stocky big-head tiger matching Israel's in-city character.
+"""Build a stocky big-head tiger character.
 Pure Python + NumPy + Pillow. Writes glTF 2.0 binary directly (struct/json).
 Skill: ~/workspace/custom-skills/glb_character_rig/SKILL.md (31 joints).
 Axes: Y up, +Z forward, meters, soles exactly on y=0. Target < ~1 MB.
@@ -283,7 +283,7 @@ def tex_weave(size, base, line):
 
 def tex_buckle(size=256):
     """Round buckle like the reference: dark disc, gold ring, white Play
-    triangle, VibePlay3D text under it. Transparent corners (alpha MASK)."""
+    triangle, GLB-GIM text under it. Transparent corners (alpha MASK)."""
     img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     d.ellipse([6, 6, size - 7, size - 7], fill=(38, 40, 48, 255),
@@ -292,9 +292,9 @@ def tex_buckle(size=256):
     d.polygon([(cx - r * 0.62, cy - r), (cx - r * 0.62, cy + r), (cx + r * 0.95, cy)],
               fill=(250, 250, 250, 255))
     f = ImageFont.truetype(FONT, 30)
-    bb = d.textbbox((0, 0), "VibePlay3D", font=f)
+    bb = d.textbbox((0, 0), "GLB-GIM", font=f)
     d.text(((size - (bb[2] - bb[0])) / 2 - bb[0], size - 62 - bb[1]),
-           "VibePlay3D", font=f, fill=(212, 160, 32, 255))
+           "GLB-GIM", font=f, fill=(212, 160, 32, 255))
     return png_bytes(img, quantize=False)
 
 def tex_tattoo(text):
@@ -319,9 +319,9 @@ TEXTURES = {
     "shirt":  tex_weave(128, (252, 252, 250), (243, 243, 239)),
     "pants":  tex_weave(128, (38, 96, 214), (34, 88, 198)),
     "buckle": tex_buckle(),
-    "tat_shani": tex_tattoo("Shani"),
-    "tat_vibe":  tex_tattoo("VibePlay3D"),
-    "tat_cash":  tex_tattoo("CashQAI"),
+    "tat_shani": tex_tattoo("GLB"),
+    "tat_vibe":  tex_tattoo("GLB-GIM"),
+    "tat_cash":  tex_tattoo("GIM"),
 }
 
 # name, texture-or-None, baseColorFactor, metallic, roughness, doubleSided, alphaMask
